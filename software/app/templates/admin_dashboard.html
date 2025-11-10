@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- <h2>Dashboard</h2>
+<p>Welcome, {{ session['user'] }}!</p> -->
+
+<h2>Admin Panel - User Management</h2>
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.username }}</td>
+            <td>{{ user.role }}</td>
+            <td>
+                {% if user.active %}
+                    <span title="Active" style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color:green;"></span>
+                {% else %}
+                    <span title="Deactivated" style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color:red;"></span>
+                {% endif %}
+            </td>
+            <td>
+                {% if user.role == 'user' %}
+                <div style="display:flex; gap:8px;">
+                    <form method="post" action="{{ url_for('toggle_user', username=user.username) }}">
+                        {% if user.active %}
+                            <!-- Show deactivate button -->
+                            <button class="btn btn-sm" 
+                                    style="background-color: #ffc107; color: white; border-radius: 20px; padding: 4px 12px;">
+                                Deactivate
+                            </button>
+                        {% else %}
+                            <!-- Show activate button -->
+                            <button class="btn btn-sm" 
+                                    style="background-color: #28a745; color: white; border-radius: 20px; padding: 4px 12px;">
+                                Activate
+                            </button>
+                        {% endif %}
+                    </form>
+                    <form method="post" action="{{ url_for('delete_user', username=user.username) }}">
+                        <button class="btn btn-sm" style="background-color: #dc3545; color: white; border-radius: 20px; padding: 4px 12px;">
+                            Delete
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

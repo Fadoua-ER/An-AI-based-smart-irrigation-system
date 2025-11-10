@@ -1,0 +1,3 @@
+SECRET_KEY='the generated secret key by the python file secret key generator'
+MAIL_USERNAME='my email @gmail.com'
+MAIL_PASSWORD='my app password'

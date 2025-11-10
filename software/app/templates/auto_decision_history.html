@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Automatic Irrigation History</h2>
+<table class="table table-striped table-bordered">
+<thead>
+    <tr>
+        <th>Timestamp</th>
+        <th>Temperature</th>
+        <th>Temp Min</th>
+        <th>Temp Max</th>
+        <th>Humidity</th>
+        <th>Pressure</th>
+        <th>Soil Moisture</th>
+        <th>ET₀</th>
+        <th>Kc</th>
+        <th>ETc</th>
+        <th>Water Needed (ml)</th>
+        <th>Irrigation</th>
+        <th>Pump Time (s)</th>
+    </tr>
+</thead>
+<tbody>
+    {% for row in table %}
+    <tr>
+        <td>{{ row['timestamp'] }}</td>
+        <td>{{ row['temperature'] }}</td>
+        <td>{{ row['temperature_min'] }}</td>
+        <td>{{ row['temperature_max'] }}</td>
+        <td>{{ row['humidity'] }}</td>
+        <td>{{ row['pressure'] }}</td>
+        <td>{{ row['soil_moisture'] }}</td>
+        <td>{{ row['ET0'] }}</td>
+        <td>{{ row['Kc'] }}</td>
+        <td>{{ row['ETc'] }}</td>
+        <td>{{ row['WaterNeeded'] }}</td>
+        <td>
+            {% if row['pump_on'] %}
+                <span class="badge bg-success">ON</span>
+            {% else %}
+                <span class="badge bg-secondary">OFF</span>
+            {% endif %}
+        </td>
+        <td>{{ row['pump_time'] }}</td>
+    </tr>
+    {% endfor %}
+</tbody>
+</table>
+{% endblock %}

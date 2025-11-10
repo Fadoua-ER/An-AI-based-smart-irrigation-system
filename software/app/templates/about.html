@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="mb-4 text-success">About Us</h1>
+        <p class="lead">
+            We are a team passionate about leveraging technology and artificial intelligence to optimize agricultural practices.
+            Our Smart Irrigation System helps farmers reduce water consumption, maximize crop yield, and automate irrigation decisions intelligently.
+        </p>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row text-center">
+        <div class="col-md-6">
+            <!-- <img src="{{ url_for('static', filename='img/profil.jpg') }}" class="rounded-circle mb-3" width="140" height="140" alt="Team Member 1"> -->
+            <h4 class="text-success">FADOUA ER-RAMY</h4>
+            <p>ML and Web App developpement</p>
+        </div>
+        <div class="col-md-6">
+            <!-- <img src="{{ url_for('static', filename='img/profil.jpg') }}" class="rounded-circle mb-3" width="140" height="140" alt="Team Member 2"> -->
+            <h4 class="text-success">MOHAMED TOUMNI</h4>
+            <p>IoT and System integration</p>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="text-center">
+        <h2 class="text-success">Our Mission</h2>
+        <p>
+            To empower farmers with intelligent, accessible, and sustainable tools that support precision agriculture.
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2 class="m-4">Automatic Irrigation Decision</h2>
+    {% if result %}
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Latest Prediction</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><b>Timestamp:</b> {{ result["timestamp"] }}</li>
+                    <li class="list-group-item"><b>Temperature (°C):</b> {{ result["temperature"] }}</li>
+                    <li class="list-group-item"><b>Temperature Min (°C):</b> {{ result["temperature_min"] }}</li>
+                    <li class="list-group-item"><b>Temperature Max (°C):</b> {{ result["temperature_max"] }}</li>
+                    <li class="list-group-item"><b>Humidity (%):</b> {{ result["humidity"] }}</li>
+                    <li class="list-group-item"><b>Pressure (hPa):</b> {{ result["pressure"] }}</li>
+                    <li class="list-group-item"><b>Soil Moisture (%):</b> {{ result["soil_moisture"] }}</li>
+                    <li class="list-group-item"><b>ET₀:</b> {{ result["ET0"] }}</li>
+                    <li class="list-group-item"><b>Kc:</b> {{ result["Kc"] }}</li>
+                    <li class="list-group-item"><b>ETc:</b> {{ result["ETc"] }}</li>
+                    <li class="list-group-item"><b>Water Needed (mL):</b> {{ result["WaterNeeded"] }}</li>
+                    <li class="list-group-item"><b>Irrigation Decision:</b> 
+                        {% if result["pump_on"] %}
+                            <span class="badge bg-success">ON</span>
+                        {% else %}
+                            <span class="badge bg-secondary">OFF</span>
+                        {% endif %}
+                    </li>
+                    <li class="list-group-item"><b>Pump Time (s):</b> {{ result["pump_time"] }}</li>
+                </ul>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            No sensor data available yet. Please wait for Pico to upload data.        
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+[
+    {
+        "username": "Simo",
+        "password": "scrypt:32768:8:1$16gazA4OA14IUh4w$1788a2532418d996c7c545bbfd15e9076423f5aa1b077d6fc17692d4dadd4c6d97b6ae4b295fd118222d6e98c4c63ea14f747d7adbd41fb8bdcf472ac79ecb7d",
+        "role": "admin-iot",
+        "active": true
+    },
+    {
+        "username": "Fadoua",
+        "password": "scrypt:32768:8:1$2aCTSpcAvLN8CL7w$de9433d46bb3ca086a7e59cb6f54d101d0799775ab77358ddb5f1ae374f4adf91503b3725abcef8ed11353fc80f3d8c2e8f48575a48a7fa88959d99997fec133",
+        "role": "admin-manual",
+        "active": true
+    },
+    {
+        "username": "admin",
+        "password": "scrypt:32768:8:1$F3cWcUoqTy9PPcld$a525a9d2a802074d46e00b0d69213e3a293910a1f8dc2c03b4083f6a81beda308eddf6d5c6d7d89ad2cc4835f2f6490208036bbf1903f1d10af2441b22f32c54",
+        "role": "admin",
+        "active": true
+    },
+    {
+        "username": "user",
+        "password": "scrypt:32768:8:1$4njeUussm0p2rIvH$1b8c782a4b5f53d086b626339567436cc3fc15661e6f55441006cc8db062d0024f60c518729053f1322cab58298796270f94dba99fcf4e63d58a0016004bef07",
+        "role": "user",
+        "active": true
+    },
+    {
+        "username": "user1",
+        "password": "scrypt:32768:8:1$wpsSxhBSqo1rG58i$6f1465a74be4d2e4646eb5d9f8f488389158bee96b3d659db61e093e51f7f1fa16c10158867b7638a78b3c1fb5c0ddf36b051a3260f1b5ef4723dcd99331d8da",
+        "role": "user",
+        "active": false
+    }
+]

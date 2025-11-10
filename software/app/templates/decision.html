@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Make an Irrigation Decision</h2>
+<form method="post">
+    <div class="mb-3">
+        <label>Min Temperature (°C)</label>
+        <input type="number" name="tempmin" step="0.1" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Max Temperature (°C)</label>
+        <input type="number" name="tempmax" step="0.1" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Pressure (kPa)</label>
+        <input type="number" name="pressure" step="0.1" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Humidity (%)</label>
+        <input type="number" name="humidity" step="0.1" min="0" max="100" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Predict</button>
+</form>
+
+{% if result %}
+    <hr>
+    <h4>Results:</h4>
+    <p><strong>ET₀:</strong> {{ result.ET0 }}</p>
+    <!-- <p><strong>Decision:</strong> {{ result.Decision }}</p> -->
+    <!-- <p><strong>ETc:</strong> {{ result.ET0 * 1.18 }}</p>
+    <p><strong>Water quantity:</strong> {{ result.ET0 * 1.18 }}</p> -->
+{% endif %}
+{% endblock %}

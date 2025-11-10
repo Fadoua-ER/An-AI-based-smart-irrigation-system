@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- <div class="container py-5"> -->
+    <h2>IoT Pico Control</h2>
+    <p>Current Pico state: 
+        {% if pico_active %}
+            <span class="badge bg-success">ON</span>
+        {% else %}
+            <span class="badge bg-danger">OFF</span>
+        {% endif %}
+    </p>
+
+    <form method="POST" class="mt-3">
+        {% if pico_active %}
+            <button type="submit" name="action" value="off" class="btn btn-danger btn-lg">
+                Turn OFF
+            </button>
+        {% else %}
+            <button type="submit" name="action" value="on" class="btn btn-success btn-lg">
+                Turn ON
+            </button>
+        {% endif %}
+    </form>
+<!-- </div> -->
+{% endblock %}

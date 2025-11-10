@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- <div class="container py-5"> -->
+    <h2 class="mb-4">Manual Pump Control</h2>
+
+    <!-- Affichage état actuel -->
+    <!-- <div class="alert alert-info"> -->
+        <!-- État actuel de la pompe : <strong>{{ pump_state }}</strong> -->
+        <p>Current Pump state : 
+            {% if pump_state == 'ON' %}
+                <span class="badge bg-success">ON</span>
+            {% else %}
+                <span class="badge bg-danger">OFF</span>
+            {% endif %}
+        </p>
+    <!-- </div> -->
+
+    <!-- Boutons ON/OFF -->
+    <div class="d-flex gap-3">
+        {% if pump_state == 'OFF' %}
+            <form method="POST" action="/pump">
+                <input type="hidden" name="manual_pump" value="ON">
+                <button type="submit" class="btn btn-success btn-lg">Pompe ON</button>
+            </form>
+        {% else %}
+            <form method="POST" action="/pump">
+                <input type="hidden" name="manual_pump" value="OFF">
+                <button type="submit" class="btn btn-danger btn-lg">Pompe OFF</button>
+            </form>
+        {% endif %}
+    </div>
+<!-- </div> -->
+{% endblock %}

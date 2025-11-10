@@ -1,0 +1,9 @@
+flask
+flask-mail
+gunicorn
+pandas
+numpy
+joblib
+python-dotenv
+matplotlib
+scikit-learn

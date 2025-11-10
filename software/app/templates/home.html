@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+    <h1 class="display-5 fw-bold text-success">Welcome to the AI-Based Smart Irrigation System</h1>
+    <p class="lead text-muted">Harnessing AI and IoT to make agriculture smarter, greener, and more efficient.</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <h3 class="text-success">What We Do</h3>
+        <p>
+            Our system collects environmental data using connected sensors (temperature, humidity, soil moisture, pressure) 
+            and transmits it to a cloud-based AI model. The AI then determines the ideal irrigation needs, 
+            helping farmers reduce water waste and improve crop yield — with no manual intervention.
+        </p>
+        <ul>
+            <li>Real-time sensor data via Raspberry Pi Pico W</li>
+            <li>AI-driven predictions (ET₀, irrigation need, water quantity)</li>
+            <li>Automatic irrigation control via relay module and pump</li>
+            <li>Web dashboard for monitoring and insights</li>
+        </ul>
+    </div>
+
+    <div class="col-md-6">
+        <img src="{{ url_for('static', filename='img/Irrigation.jpg') }}" class="img-fluid rounded shadow" alt="Smart Irrigation">
+    </div>
+</div>
+
+<div class="row text-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-success">Sensor Monitoring</h5>
+                <p class="card-text">Get real-time updates from temperature, humidity, and soil sensors.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mt-3 mt-md-0">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-success">AI Predictions</h5>
+                <p class="card-text">Predict when and how much to irrigate using AI models trained on environmental data.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mt-3 mt-md-0">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-success">Automatic Irrigation</h5>
+                <p class="card-text">Control irrigation remotely and automatically based on real-time decisions.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-5 p-4">
+    <a href="{{ url_for('signup') }}" class="btn btn-success btn-lg">Get Started</a>
+</div>
+{% endblock %}
